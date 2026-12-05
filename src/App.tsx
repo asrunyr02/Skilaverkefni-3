@@ -5,6 +5,7 @@ import { question } from "./Question";
 import Resault from "./components/Resault";
 import QuizList from "./components/quizList";
 import { Sliders } from "lucide-react";
+import type { Question } from "./Question";
 
 type Screen = "start" | "questions" | "done";
 
@@ -15,8 +16,10 @@ function App() {
   const [answers, setAnswers] = useState<boolean[]>([]);
   const isAnswered = answers.length > index;
   const currentAnswer = isAnswered ? answers[index] : null;
-  const isLast = index === question.length;
-  const [Show, showAnswer] = useState(false);
+  const isLast = index === question.length - 1;
+
+  const [Question, setQuestion] = useState<Question[]>([]);
+  const [selected, setSelcted] = useState<number | null>(null);
 
   function handleAnswer(know: boolean) {
     if (isAnswered) return;
@@ -51,16 +54,8 @@ function App() {
           <p className="progress">
             Slide {index + 1} of {question.length}
           </p>
-          <QuizList
-            quiz={questions}
-            slide={Sliders}
-            answer={currentAnswer}
-            Show={() => showAnswer(!answers)}
-          />
 
-          <button className="Answer" onClick={() => handleAnswer(false)}>
-            {Show ? "Answer" : "Answer"}
-          </button>
+          <QuizList quiz={questions} slide={Sliders} answer={currentAnswer} />
 
           <button className="next" onClick={handleNext} disabled={!isAnswered}>
             {isLast ? "Resaults" : "Next Question"}

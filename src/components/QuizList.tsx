@@ -4,10 +4,9 @@ type quizListProps = {
   quiz: Question;
   slide: boolean;
   answer: boolean | null;
-  Show: () => void;
 };
 
-function quizList({ quiz, slide, answer, Show }: quizListProps) {
+function quizList({ quiz, slide, answer }: quizListProps) {
   let classname = "Questions";
   if (answer === true) classname += "known";
   if (answer === false) classname += "unknown";
@@ -15,7 +14,6 @@ function quizList({ quiz, slide, answer, Show }: quizListProps) {
     <div className="quiz">
       <p className="Slide">{slide ? "options" : "Question"}</p>
       <p className="text">{slide ? quiz.options : quiz.correctIndex}</p>
-      <button className="show" onClick={Show}></button>
     </div>
   );
 }
