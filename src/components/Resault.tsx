@@ -11,7 +11,7 @@ function Resault({ question, answer, onRestart }: ResaultProp) {
   const toPractice = question.filter((_, i) => !answer[i]);
 
   return (
-    <section className="summary">
+    <section className="resault">
       <h2>
         You knew it!! {knownCount} of {question.length}
       </h2>
@@ -19,10 +19,16 @@ function Resault({ question, answer, onRestart }: ResaultProp) {
         <p>Perfect</p>
       ) : (
         <>
-          <p>You need to prectis!!</p>
+          <p>You need to practice!!</p>
           <ul>
-            {toPractice.map((question) => (
-              <li key={question.id}></li>
+            {toPractice.map((question, q) => (
+              <li key={question.id && q}>
+                <strong>{question.question}</strong>
+                <br />
+                <span>
+                  Correct answer: {question.options[question.correctIndex]}
+                </span>
+              </li>
             ))}
           </ul>
         </>

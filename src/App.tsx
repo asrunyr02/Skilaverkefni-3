@@ -35,6 +35,7 @@ function App() {
       return;
     }
     setIndex(index + 1);
+    setSelected(null);
   }
 
   function handleRestart() {
@@ -46,7 +47,7 @@ function App() {
 
   return (
     <main>
-      <h1>Questions</h1>
+      <h1>2026 formula 1 quiz</h1>
       {screen === "start" && (
         <StartScreen
           total={question.length}
