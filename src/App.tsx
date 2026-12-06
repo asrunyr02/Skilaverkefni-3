@@ -3,29 +3,32 @@ import "./App.css";
 import StartScreen from "./components/StartScreen";
 import { question } from "./Question";
 import Resault from "./components/Resault";
-import QuizList from "./components/quizList";
-import { Sliders } from "lucide-react";
-import type { Question } from "./Question";
+import QuizList from "./components/QuizList";
 
 type Screen = "start" | "questions" | "done";
 
 function App() {
   const [screen, setScreen] = useState<Screen>("start");
   const [index, setIndex] = useState(0);
-  const questions = question[index];
   const [answers, setAnswers] = useState<boolean[]>([]);
   const isAnswered = answers.length > index;
   const currentAnswer = isAnswered ? answers[index] : null;
   const isLast = index === question.length - 1;
+  const [selected, setSelected] = useState<number | null>(null);
+  const currentQuestion = question[index];
 
-  const [Question, setQuestion] = useState<Question[]>([]);
-  const [selected, setSelcted] = useState<number | null>(null);
-
-  function handleAnswer(know: boolean) {
+  function handleAnswer(answerIndex: number) {
     if (isAnswered) return;
-    setAnswers([...answers, know]);
-  }
 
+    setSelected(answerIndex);
+
+    const isCorrect = answerIndex === currentQuestion.correctIndex;
+    setAnswers((prev) => {
+      const update = [...prev];
+      update[index] = isCorrect;
+      return update;
+    });
+  }
   function handleNext() {
     if (isLast) {
       setScreen("done");
@@ -36,6 +39,7 @@ function App() {
 
   function handleRestart() {
     setIndex(0);
+    setSelected(null);
     setAnswers([]);
     setScreen("start");
   }
@@ -55,13 +59,20 @@ function App() {
             Slide {index + 1} of {question.length}
           </p>
 
-          <QuizList quiz={questions} slide={Sliders} answer={currentAnswer} />
+          <QuizList
+            quiz={currentQuestion}
+            answer={currentAnswer}
+            selected={selected}
+            isAnswered={isAnswered}
+            onSelectedAnswers={handleAnswer}
+          />
 
           <button className="next" onClick={handleNext} disabled={!isAnswered}>
-            {isLast ? "Resaults" : "Next Question"}
+            {isLast ? "Resault" : "Next Question"}
           </button>
         </section>
       )}
+
       {screen === "done" && (
         <Resault
           question={question}

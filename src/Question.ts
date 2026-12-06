@@ -3,6 +3,7 @@ export type Question = {
   question: string;
   options: string[];
   correctIndex: number;
+  done: boolean;
 };
 export const question: Question[] = [
   {
@@ -14,7 +15,8 @@ export const question: Question[] = [
       "Madring",
       "Yas Marina circuit",
     ],
-    correctIndex: 3,
+    correctIndex: 2,
+    done: false,
   },
   {
     id: 2,
@@ -25,7 +27,8 @@ export const question: Question[] = [
       "Oscar Piastri",
       "Lewis Hamilton",
     ],
-    correctIndex: 2,
+    correctIndex: 1,
+    done: false,
   },
   {
     id: 3,
@@ -37,7 +40,8 @@ export const question: Question[] = [
       "Sepang international ciruit",
       "Ain-Diab circuit",
     ],
-    correctIndex: 3,
+    correctIndex: 2,
+    done: false,
   },
   {
     id: 4,
@@ -48,12 +52,14 @@ export const question: Question[] = [
       "Charles Leclerc",
       "Isak Hadjar",
     ],
-    correctIndex: 1,
+    correctIndex: 0,
+    done: false,
   },
   {
     id: 5,
     question: "Who won the Miami sprint?",
     options: ["Carlos Sains", "George Russel", "Isak Hadjar", "Lando Norris"],
-    correctIndex: 4,
+    correctIndex: 3,
+    done: false,
   },
 ];
